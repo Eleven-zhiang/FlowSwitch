@@ -1,14 +1,30 @@
-# FlowSwitch
+# FlowSwitch · OpenAI Codex 多账号管理与额度监控工具
 
-**在一个窗口里查看 Codex 额度，选择下一轮对话使用的账号。**
+**FlowSwitch 专为在 Windows 上使用 OpenAI Codex 桌面应用的用户设计。** 你可以在一个窗口对比多个账号的 Codex 剩余额度和重置时间，选择下一轮对话使用的账号，也可以让程序在额度不足时自动切换。
 
-FlowSwitch 是面向 Windows 的多账号桌面工具，提供简体中文界面、列表和卡片视图，以及可直接操作的托盘面板。
+[下载 Windows x64 版](https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip) · [查看发布说明](https://github.com/Eleven-zhiang/FlowSwitch/releases/latest)
 
-## 下载与运行
+FlowSwitch 是独立的第三方辅助工具，需配合 Codex 使用。界面中的「ChatGPT 登录」用于添加可使用 Codex 的账号。切换仅影响经本地转发的 Codex 请求，不会切换浏览器里的 ChatGPT 登录账号，也不会增加账号本身的额度。
 
-1. 在 [Releases](https://github.com/Eleven-zhiang/FlowSwitch/releases/latest) 下载 `FlowSwitch-v0.2.25-Windows-x64.zip`，解压到独立目录。
-2. 确认已安装 Microsoft Edge WebView2 运行时，双击 `FlowSwitch.exe`。
-3. 添加账号后即可查看额度。程序未进行数字签名，请核对下方 SHA-256 后再运行。
+## 首次使用
+
+1. 准备好 Codex 桌面应用和 Microsoft Edge WebView2 运行时。下载上方 ZIP，核对校验值后解压，双击 `FlowSwitch.exe`。
+2. 点击「添加账号」→「ChatGPT 登录」→「生成登录链接」，在浏览器完成授权。需要管理多个账号时，重复此步骤。
+3. 返回账号列表，查看「5 小时剩余」和「7 天剩余」。两列分别显示可用比例和距离下次重置的时间。
+4. 添加账号后默认启用无感切换。首次配置后完整退出并重新打开 Codex，保持 FlowSwitch 运行。
+5. 在 Codex 发送一条测试消息，打开 FlowSwitch 右下角的切换面板，核对「当前请求账号」和「转发状态」。
+
+## 什么时候会切换账号？
+
+**手动切换**　等当前任务结束，点击目标账号旁的「切换」。下一轮通过本地转发的请求会使用该账号。Codex 界面中的官方登录账号可能保持不变。
+
+**自动切换**　在右下角的切换面板中开启「自动切换」，设置 5 小时剩余额度阈值。程序每分钟检查一次。当前账号的 5 小时余量低于阈值，或 7 天额度耗尽时，程序会跳过周额度耗尽的账号，在符合条件的账号中选择 5 小时余量最多的一个。
+
+例如，阈值设为 10% 时，即使当前账号的 5 小时额度还剩 47%，只要 7 天额度已经耗尽，也会触发检查。有其他达标账号时才能完成切换。
+
+## 下载校验
+
+Windows 版尚未进行数字签名。在下载目录打开 PowerShell，运行以下命令，并将输出与下方 SHA-256 校验值比对。
 
 ```powershell
 Get-FileHash -LiteralPath .\FlowSwitch-v0.2.25-Windows-x64.zip -Algorithm SHA256
@@ -24,8 +40,7 @@ d1c89c0edbe2e23cc9126d717bd0153cd45882670a411abfd8c4f7ba8550b7b1
 | --- | --- |
 | 左键单击托盘图标 | 打开或收起主窗口 |
 | 右键单击托盘图标 | 查看额度、重置时间和当前目标 |
-| 点击可用账号的「切换」 | 切换后续新轮次的请求目标 |
-| 设置自动切换阈值 | 根据 5 小时和 7 天剩余额度选择可用账号 |
+| 点击右上角的视图图标 | 在账号列表与卡片之间切换 |
 
 展开账号可刷新额度、查看用量统计和点数。账号名称下方会显示可获取的订阅到期日。
 

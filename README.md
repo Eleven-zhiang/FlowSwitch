@@ -1,6 +1,9 @@
 <p align="center"><img src="assets/flowswitch.png" width="72" alt=""></p>
 <h1 align="center">FlowSwitch</h1>
-<p align="center"><strong>查看 Codex 余量，选择下一轮的账号</strong></p>
+<p align="center"><strong>几个 Codex 账号，不用来回登录。当前这轮做完，下一条请求换备用号。</strong></p>
+
+![Windows 界面演示（模拟数据）：选备用号 → 在 Codex 发送「你好」 → 回到 FlowSwitch 查看「已收到响应」](assets/switch.gif)
+
 <p align="center">
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>下载 macOS 通用试用版</strong></a><br>
@@ -12,9 +15,7 @@
 
 <p align="center"><small>macOS 13.3 及以上 · Apple 芯片和 Intel · 临时签名，未经 Apple 公证</small></p>
 
-![Windows 示例账号演示：对比 5 小时和 7 天余量，从工作账号切到备用账号，再核对转发状态](assets/switch.gif)
-
-上图为 Windows 版演示，使用模拟数据。工作账号的 5 小时额度还剩 **18%**，点击「切换」选用备用账号，下一轮收到响应后在右下角核对结果。
+**自动预热**　[Windows 和 macOS v0.2.25](https://github.com/Eleven-zhiang/FlowSwitch/releases/tag/v0.2.25) 均支持。展开备用账号，开启「自动预热」。FlowSwitch 运行时，会在符合条件的新额度周期开始时发送一条小请求，可能消耗额度。预热不会切换请求账号。
 
 > **添加账号前请留意**　首次检测到 ChatGPT 账号时，FlowSwitch 默认修改 Codex 配置并启用本地转发。**自动切换默认关闭**。切换后，同一对话的历史、代码和工具结果可能发送给新账号。请只在可信的个人电脑上使用，并确认账号之间可以共享这些内容。[了解数据流向和停用步骤](PRIVACY.md)
 

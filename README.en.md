@@ -1,6 +1,9 @@
 <p align="center"><img src="assets/flowswitch.png" width="72" alt=""></p>
 <h1 align="center">FlowSwitch</h1>
-<p align="center"><strong>Compare Codex quotas and choose the account for your next turn on Windows or macOS.</strong></p>
+<p align="center"><strong>Use multiple Codex accounts without signing in again. Finish this turn, then send the next request with your backup account.</strong></p>
+
+![Windows demo with simulated data. Select Backup, send “Hello” in Codex, then check for a response in FlowSwitch.](assets/switch.gif)
+
 <p align="center">
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
@@ -12,9 +15,7 @@
 
 <p align="center"><small>macOS 13.3+ · Apple silicon and Intel · Ad hoc signature, no Apple notarization</small></p>
 
-![Windows demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/switch.gif)
-
-In this Windows demo, Work has **18%** of its five-hour quota left. Select **切换** next to Backup, then check the target and response status after the next turn. All accounts and values shown are simulated.
+**Automatic warm-up** is available on [Windows and macOS in v0.2.25](https://github.com/Eleven-zhiang/FlowSwitch/releases/tag/v0.2.25). Expand the backup account and enable **自动预热**. While running, FlowSwitch sends a small request near the start of an eligible quota window. This can use quota and leaves the request target unchanged.
 
 > **Before adding an account** — When FlowSwitch first detects a ChatGPT account, it changes the Codex configuration to enable local forwarding by default. **Automatic switching is off by default.** A new target may receive conversation history, code and tool output. Use a trusted personal computer and switch only between accounts allowed to share that data. [Review data handling and recovery](PRIVACY.en.md)
 

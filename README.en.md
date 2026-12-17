@@ -5,9 +5,9 @@
 ![Demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25-r2/FlowSwitch-v0.2.25-r2-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
-  v0.2.25 ·
+  Windows v0.2.25-r2 · macOS v0.2.25 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">Release notes</a> ·
   <a href="PRIVACY.en.md">Privacy &amp; recovery</a> ·
   <a href="README.md">简体中文</a>
@@ -32,18 +32,18 @@ Install the Codex desktop app and verify your download using the SHA-256 values 
 4. **Check forwarding.** Send a test message without sensitive content. Open the bottom-right panel in FlowSwitch to check **当前请求账号** (target account) and **转发状态** (forwarding status).
 
 <details>
-<summary>Verify the v0.2.25 download</summary>
+<summary>Verify the downloads</summary>
 
 **Windows** — The executable is unsigned. In your download folder, run this PowerShell command.
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.25-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.25-r2-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare the hash with the value below, ignoring letter case. Do not run the program if they differ.
 
 ```text
-d1c89c0edbe2e23cc9126d717bd0153cd45882670a411abfd8c4f7ba8550b7b1
+24838f056572ea00954e8f7ba4fc3e40b4a9e83561567d978b73944160d014d5
 ```
 
 **macOS** — In Terminal, run this in the download folder. Compare the output with the hash below. Do not open the DMG if they differ.

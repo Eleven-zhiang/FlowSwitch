@@ -1,0 +1,32 @@
+# Privacy, forwarding and recovery
+
+[Back to FlowSwitch](README.en.md) · [简体中文](PRIVACY.md) · Windows x64 v0.2.25
+
+**Switch only between accounts allowed to process the same conversation.** If a work project cannot be shared with a personal account, keep those accounts separate. When in doubt, leave automatic switching off and avoid switching accounts within a conversation.
+
+## What leaves the computer?
+
+- **Sign-in and quotas.** Browser authorization, session renewal and quota checks contact OpenAI or ChatGPT services. Checking quotas requires a network connection.
+- **Forwarding.** When FlowSwitch first detects a ChatGPT account, it configures local forwarding by default. Other Codex clients and projects sharing that configuration can also be affected. Requests reach FlowSwitch via HTTP on the local loopback interface. FlowSwitch then sends them to the ChatGPT Codex service using the selected account.
+- **Changing the target.** The next turn can include history, code, file contents and tool output. The target applies to conversations using this forwarding service, potentially across multiple windows. Cloud tasks and other services may use a different account.
+
+Use a trusted, single-user computer. With forwarding enabled, start FlowSwitch and check that it is listening before opening Codex. If FlowSwitch stops unexpectedly or reports a port conflict, **stop sending messages and quit Codex**. Another local process occupying that port could receive requests and authentication data.
+
+## Local files
+
+| Default Windows path | Contents |
+| --- | --- |
+| `%USERPROFILE%\.codex-switcher\accounts.json` | Accounts and authorization credentials. Anyone with read access may obtain sign-in information. |
+| `%USERPROFILE%\.codex-switcher\settings.json` | Desktop preferences. |
+| `%USERPROFILE%\.codex\config.toml` | Codex settings. FlowSwitch adds managed forwarding settings and backs up a nonempty file as `config.switcher-*.bak` in the same directory. |
+
+If you use a custom Codex home, check that directory instead. Account exports can contain credentials. Never post authorization links, exports, configuration, forwarding URLs, state files, backups or full logs. Use fictional examples and redact email addresses, identifiers and project content from screenshots.
+
+## Restore direct connections, update or uninstall
+
+1. Finish active tasks and tool calls. Quit all Codex clients sharing the configuration. Leave FlowSwitch running.
+2. Open the bottom-right [switching panel](assets/automatic.png) → **更多设置与请求记录** → **停用本地转发** → **确认关闭**. This also turns off automatic switching. Turning off **自动切换** alone leaves forwarding enabled.
+3. Confirm forwarding is disabled. To remove a saved account, expand its actions and select **移除账号**. Switch away from the current target or disable forwarding before removing it. Removal does not revoke server-side authorization or erase exported copies.
+4. Exit FlowSwitch. You can now replace or remove the program files. To connect directly, reopen Codex without starting FlowSwitch. Launching FlowSwitch again with a saved account may re-enable default forwarding.
+
+Conversations that relied on dedicated routing may no longer work. If disabling fails because of a configuration conflict, save a copy of the current file, compare it with the earlier backup and preserve any later changes. Do not overwrite `auth.json` or delete the entire Codex directory.

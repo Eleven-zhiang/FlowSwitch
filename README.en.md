@@ -2,7 +2,7 @@
 <h1 align="center">FlowSwitch</h1>
 <p align="center"><strong>Use multiple Codex accounts without signing in again. Finish this turn, then send the next request with your backup account.</strong></p>
 
-![Redacted local demo. Select Backup and send “你好” via Codex CLI. Captions show the actual exchange.](assets/switch.gif)
+![Windows demo with simulated data. Select Backup, send “Hello” in Codex, then check for a response in FlowSwitch.](assets/switch.gif)
 
 <p align="center">
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·

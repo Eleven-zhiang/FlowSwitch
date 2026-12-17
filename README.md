@@ -2,7 +2,7 @@
 <h1 align="center">FlowSwitch</h1>
 <p align="center"><strong>几个 Codex 账号，不用来回登录。当前这轮做完，下一条请求换备用号。</strong></p>
 
-![本机实测，账号已脱敏。选中备用账号后，在 Codex CLI 发送「你好」，字幕展示实际回复。](assets/switch.gif)
+![Windows 界面演示（模拟数据）：选备用号 → 在 Codex 发送「你好」 → 回到 FlowSwitch 查看「已收到响应」](assets/switch.gif)
 
 <p align="center">
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·

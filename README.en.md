@@ -2,7 +2,7 @@
 <h1 align="center">FlowSwitch</h1>
 <p align="center"><strong>Use multiple Codex accounts without signing in again. Finish this turn, then send the next request with your backup account.</strong></p>
 
-![Demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/switch.gif)
+![Demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/flowswitch-demo-original.gif)
 
 <p align="center">
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·

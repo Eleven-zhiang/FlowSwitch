@@ -2,7 +2,7 @@
 <h1 align="center">FlowSwitch</h1>
 <p align="center"><strong>几个 Codex 账号，不用来回登录。当前这轮做完，下一条请求换备用号。</strong></p>
 
-![示例账号演示：对比 5 小时和 7 天余量，从工作账号切到备用账号，再核对转发状态](assets/switch.gif)
+![示例账号演示：对比 5 小时和 7 天余量，从工作账号切到备用账号，再核对转发状态](assets/flowswitch-demo-original.gif)
 
 <p align="center">
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·

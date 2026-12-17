@@ -10,7 +10,8 @@ title: "[Bug] "
 ### 运行环境 / Environment
 
 - FlowSwitch 版本 / Version
-- Windows 和 Codex 版本 / Windows and Codex versions
+- Windows 或 macOS 版本及处理器架构 / OS version and CPU architecture
+- Codex 版本 / Codex version
 - 本地转发与自动切换是否开启 / Forwarding and auto-switch settings
 
 ### 如何复现 / Steps to reproduce

@@ -2,21 +2,30 @@
 <h1 align="center">FlowSwitch</h1>
 <p align="center"><strong>查看 Codex 余量，选择下一轮的账号</strong></p>
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip"><strong>下载 Windows x64 版 · v0.2.25</strong></a><br>
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>下载 macOS 通用试用版</strong></a><br>
+  v0.2.25 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">发布说明</a> ·
   <a href="PRIVACY.md">隐私与恢复</a> ·
   <a href="README.en.md">English</a>
 </p>
 
-![示例账号演示：对比 5 小时和 7 天余量，从工作账号切到备用账号，再核对转发状态](assets/switch.gif)
+<p align="center"><small>macOS 13.3 及以上 · Apple 芯片和 Intel · 临时签名，未经 Apple 公证</small></p>
 
-图中为模拟数据。工作账号的 5 小时额度还剩 **18%**，点击「切换」选用备用账号，下一轮收到响应后在右下角核对结果。
+![Windows 示例账号演示：对比 5 小时和 7 天余量，从工作账号切到备用账号，再核对转发状态](assets/switch.gif)
+
+上图为 Windows 版演示，使用模拟数据。工作账号的 5 小时额度还剩 **18%**，点击「切换」选用备用账号，下一轮收到响应后在右下角核对结果。
 
 > **添加账号前请留意**　首次检测到 ChatGPT 账号时，FlowSwitch 默认修改 Codex 配置并启用本地转发。**自动切换默认关闭**。切换后，同一对话的历史、代码和工具结果可能发送给新账号。请只在可信的个人电脑上使用，并确认账号之间可以共享这些内容。[了解数据流向和停用步骤](PRIVACY.md)
 
 ## 第一次使用
 
-1. **下载并解压。** 准备好 Codex 桌面应用和 Microsoft Edge WebView2 运行时。下载上方 ZIP，核对校验值后解压，运行 `FlowSwitch.exe`。
+请先安装 Codex 桌面应用，按系统下载并核对下方 SHA-256。
+
+- **Windows x64**　需要 Microsoft Edge WebView2 运行时。解压 ZIP，双击 `FlowSwitch.exe`。
+- **macOS 13.3 及以上**　Apple 芯片和 Intel Mac 共用同一个 DMG。打开磁盘映像，将 FlowSwitch 拖到「应用程序」，再从那里启动。试用版采用临时签名，未经 Apple 公证，系统可能阻止首次启动。
+
+1. **打开 FlowSwitch。** Mac 用户也可左键单击菜单栏图标，在面板底部选择「打开 FlowSwitch」。
 2. **添加账号。** 点击「添加账号」→「ChatGPT 登录」→「生成登录链接」，在浏览器中完成授权。重复此步骤即可添加其他账号。
 3. **重启 Codex。** 首次配置后，保持 FlowSwitch 运行，完整退出并重新打开 Codex。
 4. **确认转发。** 在 Codex 里发一条不含敏感信息的测试消息。打开 FlowSwitch 右下角的切换面板，核对「当前请求账号」和「转发状态」。
@@ -24,7 +33,7 @@
 <details>
 <summary>如何校验 v0.2.25 的下载文件？</summary>
 
-Windows 版尚未进行数字签名。在下载目录打开 PowerShell，运行以下命令。
+**Windows**　程序尚未进行数字签名。在下载目录打开 PowerShell，运行以下命令。
 
 ```powershell
 Get-FileHash -LiteralPath .\FlowSwitch-v0.2.25-Windows-x64.zip -Algorithm SHA256
@@ -36,6 +45,16 @@ Get-FileHash -LiteralPath .\FlowSwitch-v0.2.25-Windows-x64.zip -Algorithm SHA256
 d1c89c0edbe2e23cc9126d717bd0153cd45882670a411abfd8c4f7ba8550b7b1
 ```
 
+**macOS**　在下载目录打开终端，运行以下命令并与下方值比对。若不一致，请勿打开 DMG。
+
+```sh
+shasum -a 256 FlowSwitch-v0.2.25-macOS-Universal.dmg
+```
+
+```text
+bb01cb506b59eab167915829b4b5b4fd3a135f67b8d7a003c69c8c4901941a4b
+```
+
 </details>
 
 ## 日常使用
@@ -43,7 +62,8 @@ d1c89c0edbe2e23cc9126d717bd0153cd45882670a411abfd8c4f7ba8550b7b1
 | 想做什么 | 怎么操作 |
 | --- | --- |
 | 查看多久后恢复额度 | 对比「5 小时剩余」和「7 天剩余」，将鼠标悬停在进度条上查看重置时间。 |
-| 在托盘快速查看 | 右键点击托盘图标打开[额度面板](assets/tray.png)，左键打开或收起主窗口。 |
+| Windows 托盘 | 右键点击托盘图标打开[额度面板](assets/tray.png)，左键打开或收起主窗口。 |
+| macOS 菜单栏 | 左键查看额度，右键设置 Dock 图标或退出。开启转发后，请在额度面板或主窗口切换目标。右键菜单中的勾表示官方登录账号。 |
 | 手动切换账号 | 启用转发后，等当前任务和工具调用完成，再点目标账号旁的「切换」。下一轮生效，无需再次重启。 |
 | 低额度时自动切换 | 在右下角打开[切换面板](assets/automatic.png)，设置 5 小时余量阈值，开启「自动切换」。 |
 
@@ -71,4 +91,4 @@ d1c89c0edbe2e23cc9126d717bd0153cd45882670a411abfd8c4f7ba8550b7b1
 
 反馈是公开的。请用示例账号描述问题，不要上传授权链接、账号文件、完整配置或日志。
 
-FlowSwitch 是独立的第三方工具，与 OpenAI 无隶属关系。本仓库提供 Windows 成品和使用文档，GitHub 的 **Source code** 压缩包不含程序源码。第三方声明见 [LICENSE](LICENSE) 和下载包内的许可文件。
+FlowSwitch 是独立的第三方工具，与 OpenAI 无隶属关系。本仓库提供 Windows 和 macOS 成品及使用文档。请从上方下载 ZIP 或 DMG，GitHub 自动生成的 **Source code** 压缩包不含程序源码。第三方声明见 [LICENSE](LICENSE) 和下载包内的许可文件。

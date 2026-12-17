@@ -1,6 +1,6 @@
 # Privacy, forwarding and recovery
 
-[Back to FlowSwitch](README.en.md) · [简体中文](PRIVACY.md) · Windows x64 v0.2.25
+[Back to FlowSwitch](README.en.md) · [简体中文](PRIVACY.md) · v0.2.25 · Windows x64 and macOS Universal preview
 
 **Switch only between accounts allowed to process the same conversation.** If a work project cannot be shared with a personal account, keep those accounts separate. When in doubt, leave automatic switching off and avoid switching accounts within a conversation.
 
@@ -13,6 +13,8 @@
 Use a trusted, single-user computer. With forwarding enabled, start FlowSwitch and check that it is listening before opening Codex. If FlowSwitch stops unexpectedly or reports a port conflict, **stop sending messages and quit Codex**. Another local process occupying that port could receive requests and authentication data.
 
 ## Local files
+
+On macOS, the corresponding files are `~/.codex-switcher/accounts.json`, `~/.codex-switcher/settings.json` and `~/.codex/config.toml`.
 
 | Default Windows path | Contents |
 | --- | --- |
@@ -27,6 +29,6 @@ If you use a custom Codex home, check that directory instead. Account exports ca
 1. Finish active tasks and tool calls. Quit all Codex clients sharing the configuration. Leave FlowSwitch running.
 2. Open the bottom-right [switching panel](assets/automatic.png) → **更多设置与请求记录** → **停用本地转发** → **确认关闭**. This also turns off automatic switching. Turning off **自动切换** alone leaves forwarding enabled.
 3. Confirm forwarding is disabled. To remove a saved account, expand its actions and select **移除账号**. Switch away from the current target or disable forwarding before removing it. Removal does not revoke server-side authorization or erase exported copies.
-4. Exit FlowSwitch. You can now replace or remove the program files. To connect directly, reopen Codex without starting FlowSwitch. Launching FlowSwitch again with a saved account may re-enable default forwarding.
+4. Exit FlowSwitch. On macOS, closing the window can leave forwarding active. After disabling forwarding, press ⌘Q to quit. You can now replace or remove the program files. To connect directly, reopen Codex without starting FlowSwitch. Launching FlowSwitch again with a saved account may re-enable default forwarding.
 
 Conversations that relied on dedicated routing may no longer work. If disabling fails because of a configuration conflict, save a copy of the current file, compare it with the earlier backup and preserve any later changes. Do not overwrite `auth.json` or delete the entire Codex directory.

@@ -5,9 +5,9 @@
 ![示例账号演示：对比 5 小时和 7 天余量，从工作账号切到备用账号，再核对转发状态](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25-r4/FlowSwitch-v0.2.25-r4-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25-r5/FlowSwitch-v0.2.25-r5-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>下载 macOS 通用试用版</strong></a><br>
-  Windows v0.2.25-r4 · macOS v0.2.25 ·
+  Windows v0.2.25-r5 · macOS v0.2.25 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">发布说明</a> ·
   <a href="PRIVACY.md">隐私与恢复</a> ·
   <a href="README.en.md">English</a>
@@ -19,7 +19,9 @@
 
 > **添加账号前请留意**　首次检测到 ChatGPT 账号时，FlowSwitch 默认修改 Codex 配置并启用本地转发。**自动切换默认关闭**。切换后，同一对话的历史、代码和工具结果可能发送给新账号。请只在可信的个人电脑上使用，并确认账号之间可以共享这些内容。[了解数据流向和停用步骤](PRIVACY.md)
 
-**Windows v0.2.25-r4** · 先打开 FlowSwitch，再打开 Codex。检测到可用的 ChatGPT 账号后默认自动开启本地转发。关闭窗口会保留托盘运行。想独立使用普通对话，请完成任务并关闭 Codex，从托盘退出 FlowSwitch，再打开 Codex。专用对话仍需转发。主程序异常结束时，独立进程会尝试恢复配置。断电、两个进程同时结束或配置冲突时，请先检查配置。下方的手动停用步骤也适用于旧版。
+**静默模式默认关闭。** 首次安装时，当前账号和备用账号每 60 秒刷新额度。升级会保留已保存的开关状态。在右下角「设置」开启静默模式后，备用账号改为每 10 分钟刷新，当前账号仍每 60 秒刷新。本地转发不受此开关影响。
+
+**Windows v0.2.25-r5** · 先打开 FlowSwitch，再打开 Codex。检测到可用的 ChatGPT 账号后默认自动开启本地转发。关闭窗口会保留托盘运行。想独立使用普通对话，请完成任务并关闭 Codex，从托盘退出 FlowSwitch，再打开 Codex。专用对话仍需转发。主程序异常结束时，独立进程会尝试恢复配置。断电、两个进程同时结束或配置冲突时，请先检查配置。下方的手动停用步骤也适用于旧版。
 
 ## 第一次使用
 
@@ -39,13 +41,13 @@
 **Windows**　程序尚未进行数字签名。在下载目录打开 PowerShell，运行以下命令。
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.25-r4-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.25-r5-Windows-x64.zip -Algorithm SHA256
 ```
 
 将输出的 Hash 与下方值逐位比对，大小写不限。若不一致，请勿运行。
 
 ```text
-db43518f2f9fbce82d876aa35a0589595f24381995e501b8dffe829bec42a3ee
+0a4e31eefe4537349b76013f26eae01617ffcc9e223526533932d9a1cfc2769a
 ```
 
 **macOS**　在下载目录打开终端，运行以下命令并与下方值比对。若不一致，请勿打开 DMG。

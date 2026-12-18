@@ -5,9 +5,9 @@
 ![示例账号演示：对比 5 小时和 7 天余量，从工作账号切到备用账号，再核对转发状态](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.29/FlowSwitch-v0.2.29-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.31/FlowSwitch-v0.2.31-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>下载 macOS 通用试用版</strong></a><br>
-  Windows v0.2.29 · macOS v0.2.25 ·
+  Windows v0.2.31 · macOS v0.2.25 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">发布说明</a> ·
   <a href="PRIVACY.md">隐私与恢复</a> ·
   <a href="README.en.md">English</a>
@@ -21,13 +21,13 @@
 
 **静默模式默认关闭。** 首次安装时，当前账号和备用账号每 60 秒刷新额度。升级会保留已保存的开关状态。在右下角「设置」开启静默模式后，备用账号改为每 10 分钟刷新，当前账号仍每 60 秒刷新。本地转发不受此开关影响。
 
-**Windows 程序内更新**　v0.2.25 和 r 系列用户请先手动下载一次 ZIP。从 v0.2.26 起，程序默认启动时向 GitHub 检查新版本，可在设置中关闭或手动检查。自动下载默认关闭，安装需确认，并校验更新清单签名和压缩包摘要。检查更新会访问 GitHub，不发送 Codex 账号资料。
+**Windows 程序内更新**　v0.2.25 和 r 系列用户请先手动下载一次 ZIP。从 v0.2.26 起，程序默认启动时向 GitHub 检查新版本，可在设置中关闭或手动检查。v0.2.31 默认自动下载更新，保留已关闭的偏好。完全退出时自动安装本次已检查且签名与摘要校验通过的缓存包，下次启动生效。检查更新会访问 GitHub，不发送 Codex 账号资料。
 
-**Codex 内置生图与编辑（Windows v0.2.29）**　修复转发时的 404。提示词和参考图会通过本轮绑定的账号提交给 Codex，可能消耗该账号额度。请先核对请求目标。本地上限按完整 JSON 计算。对话和上下文压缩为 512 MiB，图片生成和编辑为 128 MiB。大请求支持并行流式转发，不再按连接数或大请求个数限流。缓冲不足时等待，系统内存过低时暂停接入。断流或超限前，部分数据可能已发送。上游另有限制。未开放通用文件上传、任意网址转发或第三方卡密服务。
+**Codex 内置生图与编辑（Windows v0.2.31）**　修复转发时的 404。提示词和参考图会通过本轮绑定的账号提交给 Codex，可能消耗该账号额度。请先核对请求目标。本地上限按完整 JSON 计算。对话和上下文压缩为 512 MiB，图片生成和编辑为 128 MiB。大请求支持并行流式转发，不再按连接数或大请求个数限流。缓冲不足时等待，系统内存过低时暂停接入。断流或超限前，部分数据可能已发送。上游另有限制。未开放通用文件上传、任意网址转发或第三方卡密服务。
 
-**性能诊断**　从右下角账号切换面板开启，再发送请求。默认关闭，最近 32 条请求的耗时、体积与状态仅存于内存，关闭即清空。上游读取超时 10 分钟，独立图片接口总超时 15 分钟。
+**性能诊断**　从右下角菜单打开独立诊断页，开启记录后再发送请求。可手动导出 CSV，导出的文件由用户保管。默认关闭，最近 32 条请求的耗时、体积与状态仅存于内存，关闭即清空。上游读取超时 10 分钟，独立图片接口总超时 15 分钟。
 
-**Windows v0.2.29** · 先打开 FlowSwitch，再打开 Codex。检测到可用的 ChatGPT 账号后默认自动开启本地转发。关闭窗口会保留托盘运行。想独立使用普通对话，请完成任务并关闭 Codex，从托盘退出 FlowSwitch，再打开 Codex。专用对话仍需转发。主程序异常结束时，独立进程会尝试恢复配置。断电、两个进程同时结束或配置冲突时，请先检查配置。下方的手动停用步骤也适用于旧版。
+**Windows v0.2.31** · 先打开 FlowSwitch，再打开 Codex。检测到可用的 ChatGPT 账号后默认自动开启本地转发。默认关闭窗口会保留托盘运行，可在通用设置中改为退出。开机启动默认关闭，仅在用户开启时写入当前用户启动项。传统切换设置仅在停用本地转发后显示。想独立使用普通对话，请完成任务并关闭 Codex，从托盘退出 FlowSwitch，再打开 Codex。专用对话仍需转发。主程序异常结束时，独立进程会尝试恢复配置。断电、两个进程同时结束或配置冲突时，请先检查配置。下方的手动停用步骤也适用于旧版。
 
 ## 第一次使用
 
@@ -47,13 +47,13 @@
 **Windows**　程序尚未进行数字签名。在下载目录打开 PowerShell，运行以下命令。
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.29-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.31-Windows-x64.zip -Algorithm SHA256
 ```
 
 将输出的 Hash 与下方值逐位比对，大小写不限。若不一致，请勿运行。
 
 ```text
-c899431c3e55cb0ca2fda32dc0f3516ac9a4c7e59655b2d4b05f25ff5916ca22
+72e4a56cd220f12757349ac327c47f3c288543d4a3e0d1ef5dbe7a3fb50c8dc7
 ```
 
 **macOS**　在下载目录打开终端，运行以下命令并与下方值比对。若不一致，请勿打开 DMG。

@@ -5,9 +5,9 @@
 ![Demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.26/FlowSwitch-v0.2.26-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.27/FlowSwitch-v0.2.27-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
-  Windows v0.2.26 · macOS v0.2.25 ·
+  Windows v0.2.27 · macOS v0.2.25 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">Release notes</a> ·
   <a href="PRIVACY.en.md">Privacy &amp; recovery</a> ·
   <a href="README.md">简体中文</a>
@@ -23,9 +23,9 @@
 
 **Windows in-app updates** · Users of v0.2.25 and its r-series builds must download the ZIP once. Starting with v0.2.26, Settings checks GitHub for new releases at startup by default. You can turn checks off. Automatic downloads are opt-in. Installation requires confirmation and verifies the signed manifest and ZIP digest. GitHub receives the network request, not your Codex account data.
 
-**Codex image generation and editing (Windows v0.2.26)** · Fixes the local 404 error. Prompts and reference images go to Codex using the account bound to this turn and may use its quota. Check the target account before sending. The same loopback port handles JSON requests up to 32 MiB including encoded images. General file uploads, arbitrary URL forwarding and third-party image gateways are not enabled.
+**Codex image generation and editing (Windows v0.2.27)** · Fixes the local 404 error. Prompts and reference images go to Codex using the account bound to this turn and may use its quota. Check the target account before sending. Local limits apply to the whole JSON body, including encoded images. Chat and compaction allow 512 MiB, image generation and editing allow 128 MiB. Only one upload over 32 MiB runs at a time. Upstream limits still apply. General file uploads, arbitrary URL forwarding and third-party image gateways are not enabled.
 
-**Windows v0.2.26** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window keeps it running. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
+**Windows v0.2.27** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window keeps it running. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
 
 ## Get started
 
@@ -45,13 +45,13 @@ Install the Codex desktop app and verify your download using the SHA-256 values 
 **Windows** — The executable is unsigned. In your download folder, run this PowerShell command.
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.26-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.27-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare the hash with the value below, ignoring letter case. Do not run the program if they differ.
 
 ```text
-ecdc1828bc94d5ee98cdf285fc8a510b22bdae6d3e31e3d4c1a2d35a74b58ff7
+19c03d5dd09d22ee8dfa334a1dd692eff22515623dbad484adba9b2a83ec2cf0
 ```
 
 **macOS** — In Terminal, run this in the download folder. Compare the output with the hash below. Do not open the DMG if they differ.

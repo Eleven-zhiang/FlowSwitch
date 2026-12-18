@@ -5,9 +5,9 @@
 ![示例账号演示：对比 5 小时和 7 天余量，从工作账号切到备用账号，再核对转发状态](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.26/FlowSwitch-v0.2.26-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.27/FlowSwitch-v0.2.27-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>下载 macOS 通用试用版</strong></a><br>
-  Windows v0.2.26 · macOS v0.2.25 ·
+  Windows v0.2.27 · macOS v0.2.25 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">发布说明</a> ·
   <a href="PRIVACY.md">隐私与恢复</a> ·
   <a href="README.en.md">English</a>
@@ -23,9 +23,9 @@
 
 **Windows 程序内更新**　v0.2.25 和 r 系列用户请先手动下载一次 ZIP。从 v0.2.26 起，程序默认启动时向 GitHub 检查新版本，可在设置中关闭或手动检查。自动下载默认关闭，安装需确认，并校验更新清单签名和压缩包摘要。检查更新会访问 GitHub，不发送 Codex 账号资料。
 
-**Codex 内置生图与编辑（Windows v0.2.26）**　修复转发时的 404。提示词和参考图会通过本轮绑定的账号提交给 Codex，可能消耗该账号额度。请先核对请求目标。复用本机回环端口，单个 JSON 请求含图片编码最多 32 MiB。未开放通用文件上传、任意网址转发或第三方卡密服务。
+**Codex 内置生图与编辑（Windows v0.2.27）**　修复转发时的 404。提示词和参考图会通过本轮绑定的账号提交给 Codex，可能消耗该账号额度。请先核对请求目标。本地上限按完整 JSON 计算。对话和上下文压缩为 512 MiB，图片生成和编辑为 128 MiB。超过 32 MiB 的上传同时只处理一个。上游另有限制。未开放通用文件上传、任意网址转发或第三方卡密服务。
 
-**Windows v0.2.26** · 先打开 FlowSwitch，再打开 Codex。检测到可用的 ChatGPT 账号后默认自动开启本地转发。关闭窗口会保留托盘运行。想独立使用普通对话，请完成任务并关闭 Codex，从托盘退出 FlowSwitch，再打开 Codex。专用对话仍需转发。主程序异常结束时，独立进程会尝试恢复配置。断电、两个进程同时结束或配置冲突时，请先检查配置。下方的手动停用步骤也适用于旧版。
+**Windows v0.2.27** · 先打开 FlowSwitch，再打开 Codex。检测到可用的 ChatGPT 账号后默认自动开启本地转发。关闭窗口会保留托盘运行。想独立使用普通对话，请完成任务并关闭 Codex，从托盘退出 FlowSwitch，再打开 Codex。专用对话仍需转发。主程序异常结束时，独立进程会尝试恢复配置。断电、两个进程同时结束或配置冲突时，请先检查配置。下方的手动停用步骤也适用于旧版。
 
 ## 第一次使用
 
@@ -45,13 +45,13 @@
 **Windows**　程序尚未进行数字签名。在下载目录打开 PowerShell，运行以下命令。
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.26-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.27-Windows-x64.zip -Algorithm SHA256
 ```
 
 将输出的 Hash 与下方值逐位比对，大小写不限。若不一致，请勿运行。
 
 ```text
-ecdc1828bc94d5ee98cdf285fc8a510b22bdae6d3e31e3d4c1a2d35a74b58ff7
+19c03d5dd09d22ee8dfa334a1dd692eff22515623dbad484adba9b2a83ec2cf0
 ```
 
 **macOS**　在下载目录打开终端，运行以下命令并与下方值比对。若不一致，请勿打开 DMG。

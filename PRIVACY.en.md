@@ -4,6 +4,8 @@
 
 **Switch only between accounts allowed to process the same conversation.** If a work project cannot be shared with a personal account, keep those accounts separate. When in doubt, leave automatic switching off and avoid switching accounts within a conversation.
 
+**Windows v0.2.25-r4** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window keeps it running. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
+
 ## What leaves the computer?
 
 - **Sign-in and quotas.** Browser authorization, session renewal and quota checks contact OpenAI or ChatGPT services. Checking quotas requires a network connection.

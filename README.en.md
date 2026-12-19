@@ -104,7 +104,7 @@ Finish your work, quit all Codex clients sharing the configuration, then open th
 
 Search for group **`1138568425`** in QQ or scan the code below with QQ to share FlowSwitch tips and discuss feature ideas.
 
-<a href="assets/qq-group.jpg"><img src="assets/qq-group.jpg" width="280" alt="QR code for FlowSwitch QQ group 1138568425. Click for the full-size image."></a>
+<p align="center"><a href="assets/qq-group.jpg"><img src="assets/qq-group.jpg" width="280" alt="QR code for FlowSwitch QQ group 1138568425. Click for the full-size image."></a></p>
 
 [Search issues](https://github.com/Eleven-zhiang/FlowSwitch/issues) · [Report a bug or request a feature](https://github.com/Eleven-zhiang/FlowSwitch/issues/new/choose) · [All releases](https://github.com/Eleven-zhiang/FlowSwitch/releases)
 

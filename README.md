@@ -104,7 +104,7 @@ bb01cb506b59eab167915829b4b5b4fd3a135f67b8d7a003c69c8c4901941a4b
 
 在 QQ 搜索群号 **`1138568425`**，或用 QQ 扫描下方二维码，加入 FlowSwitch 用户交流群，分享使用技巧、讨论功能建议。
 
-<a href="assets/qq-group.jpg"><img src="assets/qq-group.jpg" width="280" alt="FlowSwitch QQ 交流群二维码，群号 1138568425，点击查看原图"></a>
+<p align="center"><a href="assets/qq-group.jpg"><img src="assets/qq-group.jpg" width="280" alt="FlowSwitch QQ 交流群二维码，群号 1138568425，点击查看原图"></a></p>
 
 [查看已有问题](https://github.com/Eleven-zhiang/FlowSwitch/issues) · [报告故障或建议功能](https://github.com/Eleven-zhiang/FlowSwitch/issues/new/choose) · [历史版本](https://github.com/Eleven-zhiang/FlowSwitch/releases)
 

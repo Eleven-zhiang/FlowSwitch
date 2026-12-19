@@ -5,9 +5,9 @@
 ![Demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.31/FlowSwitch-v0.2.31-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.32/FlowSwitch-v0.2.32-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
-  Windows v0.2.31 · macOS v0.2.25 ·
+  Windows v0.2.32 · macOS v0.2.25 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">Release notes</a> ·
   <a href="PRIVACY.en.md">Privacy &amp; recovery</a> ·
   <a href="README.md">简体中文</a>
@@ -19,15 +19,19 @@
 
 > **Before adding an account** — When FlowSwitch first detects a ChatGPT account, it changes the Codex configuration to enable local forwarding by default. **Automatic switching is off by default.** A new target may receive conversation history, code and tool output. Use a trusted personal computer and switch only between accounts allowed to share that data. [Review data handling and recovery](PRIVACY.en.md)
 
-**Silent mode is off by default.** Fresh installations refresh quota every 60 seconds for both the current and standby accounts. Updates preserve your saved preference. Enable silent mode in Settings to refresh standby accounts every 10 minutes. The current account stays on a 60-second interval. Local forwarding is independent of this setting.
+**Silent mode is off by default.** Fresh installations refresh quota every 60 seconds for both the current and standby accounts. Updates preserve your saved preference. Enable silent mode in Settings to refresh standby accounts every 10 minutes. The current account stays on a 60-second interval. After five idle minutes with no requests in flight, routine polling pauses. Forwarding, scheduled warm-ups and warm-up checks at known quota resets remain available. UI or tray interaction and new requests resume polling.
 
-**Windows in-app updates** · Users of v0.2.25 and its r-series builds must download the ZIP once. Starting with v0.2.26, Settings checks GitHub for new releases at startup by default. You can turn checks off. In v0.2.31 automatic downloads default to on unless previously disabled. On full exit, a cached update checked this session is installed after signature and digest verification. It takes effect at the next launch. GitHub receives the network request, not your Codex account data.
+**Windows in-app updates** · Users of v0.2.25 and its r-series builds must download the ZIP once. Starting with v0.2.26, Settings checks GitHub for new releases at startup by default. You can turn checks off. In v0.2.32 automatic downloads default to on unless previously disabled. On full exit, a cached update checked this session is installed after signature and digest verification. It takes effect at the next launch. GitHub receives the network request, not your Codex account data.
 
-**Codex image generation and editing (Windows v0.2.31)** · Fixes the local 404 error. Prompts and reference images go to Codex using the account bound to this turn and may use its quota. Check the target account before sending. Local limits apply to the whole JSON body, including encoded images. Chat and compaction allow 512 MiB, image generation and editing allow 128 MiB. Large uploads stream in parallel without fixed connection or upload counts. Transfers wait for buffer space and new connections pause when system memory is low. Partial data may reach the service before an interruption or size error. Upstream limits still apply. General file uploads, arbitrary URL forwarding and third-party image gateways are not enabled.
+**Codex image generation and editing (Windows v0.2.32)** · Fixes the local 404 error. Prompts and reference images go to Codex using the account bound to this turn and may use its quota. Check the target account before sending. Local limits apply to the whole JSON body, including encoded images. Chat and compaction allow 512 MiB, image generation and editing allow 128 MiB. Large uploads stream in parallel without fixed connection or upload counts. Transfers wait for buffer space and new connections pause when system memory is low. Partial data may reach the service before an interruption or size error. Upstream limits still apply. General file uploads, arbitrary URL forwarding and third-party image gateways are not enabled.
 
-**Performance diagnostics** · Open Performance Diagnostics from the bottom-right menu and turn recording on before sending a request. You can save a CSV snapshot locally. Diagnostics are off by default. Only the last 32 timing, size and status records are kept in memory. Turning diagnostics off clears them. Upstream read timeout is 10 minutes. Separate image endpoints have a 15-minute total timeout.
+**HTTP 429** · Requests for the same account and endpoint share a cooldown based on Retry-After (5 seconds if unavailable). During cooldown new requests receive a local 429 without replay. Diagnostics show the source and suggested delay.
 
-**Windows v0.2.31** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
+**Scheduled warm-up** · Starts at the selected local time and repeats every 5 hours 10 minutes while running. Tries all accounts, including disabled ones, and continues after failures. For multiple legacy times, the next one starts the cycle. Missed times are skipped. Warm-up may consume quota.
+
+**Performance diagnostics** · Open Performance Diagnostics from the bottom-right menu and turn recording on before sending a request. You can save a CSV snapshot locally. Diagnostics are off by default. The limit defaults to 200 (adjustable from 1 to 2000). You can clear records manually. Only timing, size and status records are kept in memory. Turning diagnostics off clears them. Upstream read timeout is 10 minutes. Separate image endpoints have a 15-minute total timeout.
+
+**Windows v0.2.32** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
 
 ## Get started
 
@@ -47,13 +51,13 @@ Install the Codex desktop app and verify your download using the SHA-256 values 
 **Windows** — The executable is unsigned. In your download folder, run this PowerShell command.
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.31-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.32-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare the hash with the value below, ignoring letter case. Do not run the program if they differ.
 
 ```text
-72e4a56cd220f12757349ac327c47f3c288543d4a3e0d1ef5dbe7a3fb50c8dc7
+638c2ba2273dbb4a47055c0fe6100dde9723ebe427212c15001a049dc547fc81
 ```
 
 **macOS** — In Terminal, run this in the download folder. Compare the output with the hash below. Do not open the DMG if they differ.

@@ -100,7 +100,11 @@ Check that FlowSwitch is running, both apps use the same Codex configuration and
 
 Finish your work, quit all Codex clients sharing the configuration, then open the bottom-right panel → **更多设置与请求记录** → **停用本地转发** → **确认关闭**. Exit FlowSwitch last. Launching it again may restore default forwarding. [Full recovery instructions](PRIVACY.en.md)
 
-## Feedback and releases
+## Community and feedback
+
+Search for group **`1138568425`** in QQ or scan the code below with QQ to share FlowSwitch tips and discuss feature ideas.
+
+<a href="assets/qq-group.jpg"><img src="assets/qq-group.jpg" width="280" alt="QR code for FlowSwitch QQ group 1138568425. Click for the full-size image."></a>
 
 [Search issues](https://github.com/Eleven-zhiang/FlowSwitch/issues) · [Report a bug or request a feature](https://github.com/Eleven-zhiang/FlowSwitch/issues/new/choose) · [All releases](https://github.com/Eleven-zhiang/FlowSwitch/releases)
 

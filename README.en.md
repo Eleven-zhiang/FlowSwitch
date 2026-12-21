@@ -5,9 +5,9 @@
 ![Demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.32/FlowSwitch-v0.2.32-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.33/FlowSwitch-v0.2.33-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
-  Windows v0.2.32 · macOS v0.2.25 ·
+  Windows v0.2.33 · macOS v0.2.25 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">Release notes</a> ·
   <a href="PRIVACY.en.md">Privacy &amp; recovery</a> ·
   <a href="README.md">简体中文</a>
@@ -31,7 +31,7 @@
 
 **Performance diagnostics** · Open Performance Diagnostics from the bottom-right menu and turn recording on before sending a request. You can save a CSV snapshot locally. Diagnostics are off by default. The limit defaults to 200 (adjustable from 1 to 2000). You can clear records manually. Only timing, size and status records are kept in memory. Turning diagnostics off clears them. Upstream read timeout is 10 minutes. Separate image endpoints have a 15-minute total timeout.
 
-**Windows v0.2.32** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
+**Windows v0.2.33** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
 
 ## Get started
 
@@ -51,13 +51,13 @@ Install the Codex desktop app and verify your download using the SHA-256 values 
 **Windows** — The executable is unsigned. In your download folder, run this PowerShell command.
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.32-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.33-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare the hash with the value below, ignoring letter case. Do not run the program if they differ.
 
 ```text
-638c2ba2273dbb4a47055c0fe6100dde9723ebe427212c15001a049dc547fc81
+cf215bc7b1a901bbffd6ef2bdda7b938259665ac0672b9e43498a86c66eda378
 ```
 
 **macOS** — In Terminal, run this in the download folder. Compare the output with the hash below. Do not open the DMG if they differ.
@@ -84,7 +84,9 @@ bb01cb506b59eab167915829b4b5b4fd3a135f67b8d7a003c69c8c4901941a4b
 
 With a **10% threshold**, exactly 10% remaining won't trigger a switch while weekly quota remains. Below 10%, FlowSwitch looks for another account. Exhausting the weekly quota also triggers a check, even with 47% left in the five-hour window.
 
-While enabled, FlowSwitch checks once a minute. It skips accounts with exhausted weekly quotas and selects the eligible account with the most five-hour quota left. It pauses switching during transfers and keeps the current target if no account qualifies.
+FlowSwitch checks quota periodically. It skips accounts that have exhausted their weekly quota and chooses the eligible account with the most five-hour quota left. If no account qualifies, it keeps the current target.
+
+**Automatic switching on Windows v0.2.33** · Quota hints from the service trigger an early check. With a 25% threshold, FlowSwitch starts checking standby accounts at 40% remaining. With pre-switch compaction off, new turns can use a new account while earlier requests are still in flight. Existing turns, tool results and retries stay with their original account and remain subject to its quota. With compaction on, FlowSwitch waits until transfers finish before checking again.
 
 ## FAQ
 

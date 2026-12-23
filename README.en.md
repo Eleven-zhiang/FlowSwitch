@@ -5,9 +5,9 @@
 ![Demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.33/FlowSwitch-v0.2.33-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.34/FlowSwitch-v0.2.34-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
-  Windows v0.2.33 · macOS v0.2.25 ·
+  Windows v0.2.34 · macOS v0.2.25 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">Release notes</a> ·
   <a href="PRIVACY.en.md">Privacy &amp; recovery</a> ·
   <a href="README.md">简体中文</a>
@@ -23,7 +23,7 @@
 
 **Windows in-app updates** · Users of v0.2.25 and its r-series builds must download the ZIP once. Starting with v0.2.26, Settings checks GitHub for new releases at startup by default. You can turn checks off. In v0.2.32 automatic downloads default to on unless previously disabled. On full exit, a cached update checked this session is installed after signature and digest verification. It takes effect at the next launch. GitHub receives the network request, not your Codex account data.
 
-**Codex image generation and editing (Windows v0.2.32)** · Fixes the local 404 error. Prompts and reference images go to Codex using the account bound to this turn and may use its quota. Check the target account before sending. Local limits apply to the whole JSON body, including encoded images. Chat and compaction allow 512 MiB, image generation and editing allow 128 MiB. Large uploads stream in parallel without fixed connection or upload counts. Transfers wait for buffer space and new connections pause when system memory is low. Partial data may reach the service before an interruption or size error. Upstream limits still apply. General file uploads, arbitrary URL forwarding and third-party image gateways are not enabled.
+**Codex image generation and editing (Windows v0.2.32)** · Fixes the local 404 error. Prompts and reference images go to Codex using the account selected for that request and may use its quota. Check the target account before sending. Local limits apply to the whole JSON body, including encoded images. Chat and compaction allow 512 MiB, image generation and editing allow 128 MiB. Large uploads stream in parallel without fixed connection or upload counts. Transfers wait for buffer space and new connections pause when system memory is low. Partial data may reach the service before an interruption or size error. Upstream limits still apply. General file uploads, arbitrary URL forwarding and third-party image gateways are not enabled.
 
 **HTTP 429** · Requests for the same account and endpoint share a cooldown based on Retry-After (5 seconds if unavailable). During cooldown new requests receive a local 429 without replay. Diagnostics show the source and suggested delay.
 
@@ -31,7 +31,7 @@
 
 **Performance diagnostics** · Open Performance Diagnostics from the bottom-right menu and turn recording on before sending a request. You can save a CSV snapshot locally. Diagnostics are off by default. The limit defaults to 200 (adjustable from 1 to 2000). You can clear records manually. Only timing, size and status records are kept in memory. Turning diagnostics off clears them. Upstream read timeout is 10 minutes. Separate image endpoints have a 15-minute total timeout.
 
-**Windows v0.2.33** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
+**Windows v0.2.34** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
 
 ## Get started
 
@@ -51,13 +51,13 @@ Install the Codex desktop app and verify your download using the SHA-256 values 
 **Windows** — The executable is unsigned. In your download folder, run this PowerShell command.
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.33-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.34-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare the hash with the value below, ignoring letter case. Do not run the program if they differ.
 
 ```text
-cf215bc7b1a901bbffd6ef2bdda7b938259665ac0672b9e43498a86c66eda378
+2089e5102c1de4e806d3c0478b482bdef0b8b6614b894e17759cc107c2c2f0a8
 ```
 
 **macOS** — In Terminal, run this in the download folder. Compare the output with the hash below. Do not open the DMG if they differ.
@@ -86,7 +86,7 @@ With a **10% threshold**, exactly 10% remaining won't trigger a switch while wee
 
 FlowSwitch checks quota periodically. It skips accounts that have exhausted their weekly quota and chooses the eligible account with the most five-hour quota left. If no account qualifies, it keeps the current target.
 
-**Automatic switching on Windows v0.2.33** · Quota hints from the service trigger an early check. With a 25% threshold, FlowSwitch starts checking standby accounts at 40% remaining. With pre-switch compaction off, new turns can use a new account while earlier requests are still in flight. Existing turns, tool results and retries stay with their original account and remain subject to its quota. With compaction on, FlowSwitch waits until transfers finish before checking again.
+**Switch timing on Windows v0.2.34** · Enable 自动切换 and choose 切换时机. When quota triggers a switch and a replacement is available, the default 按轮次切换 keeps tool results and retries on the original account for the current turn. New turns use the new account. With 请求结束后切换, subsequent requests can use the new account once all concurrent requests in the same turn finish. Pre-switch compaction waits for all transfers in either mode. Account-specific image, file and context references may stop working after a switch.
 
 ## FAQ
 

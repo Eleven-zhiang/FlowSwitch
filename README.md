@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.34/FlowSwitch-v0.2.34-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>下载 macOS 通用试用版</strong></a><br>
-  Windows v0.2.34 · macOS v0.2.25 ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.34/FlowSwitch-v0.2.34-macOS-Universal.dmg"><strong>下载 macOS 通用试用版</strong></a><br>
+  Windows v0.2.34 · macOS v0.2.34 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">发布说明</a> ·
   <a href="PRIVACY.md">隐私与恢复</a> ·
   <a href="README.en.md">English</a>
@@ -15,7 +15,7 @@
 
 <p align="center"><small>macOS 13.3 及以上 · Apple 芯片和 Intel · 临时签名，未经 Apple 公证</small></p>
 
-**自动预热**　[Windows 和 macOS v0.2.25](https://github.com/Eleven-zhiang/FlowSwitch/releases/tag/v0.2.25) 均支持。展开备用账号，开启「自动预热」。FlowSwitch 运行时，会在符合条件的新额度周期开始时发送一条小请求，可能消耗额度。预热不会切换请求账号。
+**自动预热**　Windows 和 macOS 均支持。展开备用账号，开启「自动预热」。FlowSwitch 运行时，会在符合条件的新额度周期开始时发送一条小请求，可能消耗额度。预热不会切换请求账号。
 
 > **添加账号前请留意**　首次检测到 ChatGPT 账号时，FlowSwitch 默认修改 Codex 配置并启用本地转发。**自动切换默认关闭**。切换后，同一对话的历史、代码和工具结果可能发送给新账号。请只在可信的个人电脑上使用，并确认账号之间可以共享这些内容。[了解数据流向和停用步骤](PRIVACY.md)
 
@@ -38,7 +38,7 @@
 请先安装 Codex 桌面应用，按系统下载并核对下方 SHA-256。
 
 - **Windows x64**　需要 Microsoft Edge WebView2 运行时。解压 ZIP，双击 `FlowSwitch.exe`。
-- **macOS 13.3 及以上**　Apple 芯片和 Intel Mac 共用同一个 DMG。打开磁盘映像，将 FlowSwitch 拖到「应用程序」，再从那里启动。试用版采用临时签名，未经 Apple 公证，系统可能阻止首次启动。
+- **macOS 13.3 及以上**　Apple 芯片和 Intel Mac 共用同一个 DMG。打开磁盘映像，将 FlowSwitch 拖到「应用程序」，再从那里启动。试用版采用临时签名，未经 Apple 公证，系统可能阻止首次启动。升级时请先完成当前任务，按 ⌘Q 完全退出 FlowSwitch，再用新版替换旧版。
 
 1. **打开 FlowSwitch。** Mac 用户也可左键单击菜单栏图标，在面板底部选择「打开 FlowSwitch」。
 2. **添加账号。** 点击「添加账号」→「ChatGPT 登录」→「生成登录链接」，在浏览器中完成授权。重复此步骤即可添加其他账号。
@@ -63,11 +63,11 @@ Get-FileHash -LiteralPath .\FlowSwitch-v0.2.34-Windows-x64.zip -Algorithm SHA256
 **macOS**　在下载目录打开终端，运行以下命令并与下方值比对。若不一致，请勿打开 DMG。
 
 ```sh
-shasum -a 256 FlowSwitch-v0.2.25-macOS-Universal.dmg
+shasum -a 256 FlowSwitch-v0.2.34-macOS-Universal.dmg
 ```
 
 ```text
-bb01cb506b59eab167915829b4b5b4fd3a135f67b8d7a003c69c8c4901941a4b
+59c999d6a2a6595830bd03a117cc055df8bb8bc17296f7197452de768cc03d5a
 ```
 
 </details>
@@ -86,7 +86,7 @@ bb01cb506b59eab167915829b4b5b4fd3a135f67b8d7a003c69c8c4901941a4b
 
 FlowSwitch 会定期检查额度，跳过周额度已耗尽的账号，优先选择 5 小时余量最多的达标账号。如果没有合适账号，就保留原目标。
 
-**Windows v0.2.34 的切换时机**　开启「自动切换」后，在「切换时机」中选择。触发额度条件并找到可用账号后，默认的「按轮次切换」会让当前轮次的工具回传和重试继续使用原账号，新轮次使用新账号。选「请求结束后切换」时，同一轮的并行请求全部结束后，后续请求就可以使用新账号。开启「切换前压缩」时，两种模式都等待所有传输结束。跨账号后，原账号的图片、文件或上下文引用可能失效。
+**Windows 和 macOS v0.2.34 的切换时机**　开启「自动切换」后，在「切换时机」中选择。触发额度条件并找到可用账号后，默认的「按轮次切换」会让当前轮次的工具回传和重试继续使用原账号，新轮次使用新账号。选「请求结束后切换」时，同一轮的并行请求全部结束后，后续请求就可以使用新账号。开启「切换前压缩」时，两种模式都等待所有传输结束。跨账号后，原账号的图片、文件或上下文引用可能失效。
 
 ## 常见问题
 

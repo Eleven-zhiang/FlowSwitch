@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.34/FlowSwitch-v0.2.34-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.25/FlowSwitch-v0.2.25-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
-  Windows v0.2.34 · macOS v0.2.25 ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.34/FlowSwitch-v0.2.34-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
+  Windows v0.2.34 · macOS v0.2.34 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">Release notes</a> ·
   <a href="PRIVACY.en.md">Privacy &amp; recovery</a> ·
   <a href="README.md">简体中文</a>
@@ -15,7 +15,7 @@
 
 <p align="center"><small>macOS 13.3+ · Apple silicon and Intel · Ad hoc signature, no Apple notarization</small></p>
 
-**Automatic warm-up** is available on [Windows and macOS in v0.2.25](https://github.com/Eleven-zhiang/FlowSwitch/releases/tag/v0.2.25). Expand the backup account and enable **自动预热**. While running, FlowSwitch sends a small request near the start of an eligible quota window. This can use quota and leaves the request target unchanged.
+**Automatic warm-up** is available on Windows and macOS. Expand the backup account and enable **自动预热**. While running, FlowSwitch sends a small request near the start of an eligible quota window. This can use quota and leaves the request target unchanged.
 
 > **Before adding an account** — When FlowSwitch first detects a ChatGPT account, it changes the Codex configuration to enable local forwarding by default. **Automatic switching is off by default.** A new target may receive conversation history, code and tool output. Use a trusted personal computer and switch only between accounts allowed to share that data. [Review data handling and recovery](PRIVACY.en.md)
 
@@ -38,7 +38,7 @@
 Install the Codex desktop app and verify your download using the SHA-256 values below.
 
 - **Windows x64** requires Microsoft Edge WebView2 Runtime. Extract the ZIP and run `FlowSwitch.exe`.
-- **macOS 13.3 or later** uses one DMG for Apple silicon and Intel Macs. Open the DMG, drag FlowSwitch into Applications and launch it from there. This preview is signed ad hoc and has not been notarized by Apple. macOS may block it from opening.
+- **macOS 13.3 or later** uses one DMG for Apple silicon and Intel Macs. Open the DMG, drag FlowSwitch into Applications and launch it from there. This preview is signed ad hoc and has not been notarized by Apple. macOS may block it from opening. To upgrade, finish active tasks and quit FlowSwitch with ⌘Q before replacing the app.
 
 1. **Open FlowSwitch.** On a Mac, you can also click the menu bar icon and choose **打开 FlowSwitch** at the bottom of the panel.
 2. **Add an account.** Select **添加账号** → **ChatGPT 登录** → **生成登录链接** and authorize in your browser. Repeat for other accounts.
@@ -63,11 +63,11 @@ Compare the hash with the value below, ignoring letter case. Do not run the prog
 **macOS** — In Terminal, run this in the download folder. Compare the output with the hash below. Do not open the DMG if they differ.
 
 ```sh
-shasum -a 256 FlowSwitch-v0.2.25-macOS-Universal.dmg
+shasum -a 256 FlowSwitch-v0.2.34-macOS-Universal.dmg
 ```
 
 ```text
-bb01cb506b59eab167915829b4b5b4fd3a135f67b8d7a003c69c8c4901941a4b
+59c999d6a2a6595830bd03a117cc055df8bb8bc17296f7197452de768cc03d5a
 ```
 
 </details>
@@ -86,7 +86,7 @@ With a **10% threshold**, exactly 10% remaining won't trigger a switch while wee
 
 FlowSwitch checks quota periodically. It skips accounts that have exhausted their weekly quota and chooses the eligible account with the most five-hour quota left. If no account qualifies, it keeps the current target.
 
-**Switch timing on Windows v0.2.34** · Enable 自动切换 and choose 切换时机. When quota triggers a switch and a replacement is available, the default 按轮次切换 keeps tool results and retries on the original account for the current turn. New turns use the new account. With 请求结束后切换, subsequent requests can use the new account once all concurrent requests in the same turn finish. Pre-switch compaction waits for all transfers in either mode. Account-specific image, file and context references may stop working after a switch.
+**Switch timing on Windows and macOS v0.2.34** · Enable 自动切换 and choose 切换时机. When quota triggers a switch and a replacement is available, the default 按轮次切换 keeps tool results and retries on the original account for the current turn. New turns use the new account. With 请求结束后切换, subsequent requests can use the new account once all concurrent requests in the same turn finish. Pre-switch compaction waits for all transfers in either mode. Account-specific image, file and context references may stop working after a switch.
 
 ## FAQ
 

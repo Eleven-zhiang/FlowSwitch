@@ -1,6 +1,6 @@
 # Privacy, forwarding and recovery
 
-[Back to FlowSwitch](README.en.md) · [简体中文](PRIVACY.md) · v0.2.25 · Windows x64 and macOS Universal preview
+[Back to FlowSwitch](README.en.md) · [简体中文](PRIVACY.md) · v0.2.34 · Windows x64 and macOS Universal preview
 
 **Switch only between accounts allowed to process the same conversation.** If a work project cannot be shared with a personal account, keep those accounts separate. When in doubt, leave automatic switching off and avoid switching accounts within a conversation.
 

@@ -5,9 +5,9 @@
 ![Demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.34/FlowSwitch-v0.2.34-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.34/FlowSwitch-v0.2.34-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
-  Windows v0.2.34 · macOS v0.2.34 ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.35/FlowSwitch-v0.2.35-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.35/FlowSwitch-v0.2.35-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
+  Windows v0.2.35 · macOS v0.2.35 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">Release notes</a> ·
   <a href="PRIVACY.en.md">Privacy &amp; recovery</a> ·
   <a href="README.md">简体中文</a>
@@ -31,7 +31,7 @@
 
 **Performance diagnostics** · Open Performance Diagnostics from the bottom-right menu and turn recording on before sending a request. You can save a CSV snapshot locally. Diagnostics are off by default. The limit defaults to 200 (adjustable from 1 to 2000). You can clear records manually. Only timing, size and status records are kept in memory. Turning diagnostics off clears them. Upstream read timeout is 10 minutes. Separate image endpoints have a 15-minute total timeout.
 
-**Windows v0.2.34** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
+**Windows v0.2.35** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
 
 ## Get started
 
@@ -51,23 +51,23 @@ Install the Codex desktop app and verify your download using the SHA-256 values 
 **Windows** — The executable is unsigned. In your download folder, run this PowerShell command.
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.34-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.35-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare the hash with the value below, ignoring letter case. Do not run the program if they differ.
 
 ```text
-2089e5102c1de4e806d3c0478b482bdef0b8b6614b894e17759cc107c2c2f0a8
+0bd1ed503a23f80da5668be519bbd207b7e03240e7605a49f3905b642bbd81d3
 ```
 
 **macOS** — In Terminal, run this in the download folder. Compare the output with the hash below. Do not open the DMG if they differ.
 
 ```sh
-shasum -a 256 FlowSwitch-v0.2.34-macOS-Universal.dmg
+shasum -a 256 FlowSwitch-v0.2.35-macOS-Universal.dmg
 ```
 
 ```text
-59c999d6a2a6595830bd03a117cc055df8bb8bc17296f7197452de768cc03d5a
+38463fbd79094ee7d9fda4e9746108bae9b83d030c9ccb17931a7ecb82e31efd
 ```
 
 </details>
@@ -80,13 +80,13 @@ shasum -a 256 FlowSwitch-v0.2.34-macOS-Universal.dmg
 | Windows system tray | Right-click the tray icon to open the [quota panel](assets/tray.png). Left-click to show or hide the main window. |
 | macOS menu bar | Click for quotas, or right-click for Dock settings and Quit. With forwarding enabled, select a target in the quota panel or main window. The menu checkmark indicates the official login. |
 | Switch manually | With forwarding enabled, wait for the current turn and tool calls to finish. Select **切换** next to an account. The next turn uses that target without another restart. |
-| Switch automatically | Open the bottom-right [switching panel](assets/automatic.png), set a five-hour threshold and turn on **自动切换**. |
+| Switch automatically | Open the bottom-right [switching panel](assets/automatic.png), set the five-hour and seven-day thresholds and turn on **自动切换**. |
 
-With a **10% threshold**, exactly 10% remaining won't trigger a switch while weekly quota remains. Below 10%, FlowSwitch looks for another account. Exhausting the weekly quota also triggers a check, even with 47% left in the five-hour window.
+**The defaults are 10% for five hours and 5% for seven days.** Set each threshold to an integer from 1 to 100. A balance strictly below either threshold triggers a search for another account. Upgrading keeps your existing switch setting and five-hour threshold.
 
-FlowSwitch checks quota periodically. It skips accounts that have exhausted their weekly quota and chooses the eligible account with the most five-hour quota left. If no account qualifies, it keeps the current target.
+FlowSwitch checks quota periodically. It skips accounts known to be below the weekly threshold and chooses the eligible account with the most five-hour quota left. If weekly data is unavailable, only the five-hour rule applies. If no account qualifies, it keeps the current target. In-flight requests can still fail if quota runs out.
 
-**Switch timing on Windows and macOS v0.2.34** · Enable 自动切换 and choose 切换时机. When quota triggers a switch and a replacement is available, the default 按轮次切换 keeps tool results and retries on the original account for the current turn. New turns use the new account. With 请求结束后切换, subsequent requests can use the new account once all concurrent requests in the same turn finish. Pre-switch compaction waits for all transfers in either mode. Account-specific image, file and context references may stop working after a switch.
+**Switch timing on Windows and macOS v0.2.35** · Enable 自动切换 and choose 切换时机. When quota triggers a switch and a replacement is available, the default 按轮次切换 keeps tool results and retries on the original account for the current turn. New turns use the new account. With 请求结束后切换, subsequent requests can use the new account once all concurrent requests in the same turn finish. Pre-switch compaction waits for all transfers in either mode. Account-specific image, file and context references may stop working after a switch.
 
 ## FAQ
 

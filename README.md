@@ -5,9 +5,9 @@
 ![示例账号演示：对比 5 小时和 7 天余量，从工作账号切到备用账号，再核对转发状态](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.34/FlowSwitch-v0.2.34-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.34/FlowSwitch-v0.2.34-macOS-Universal.dmg"><strong>下载 macOS 通用试用版</strong></a><br>
-  Windows v0.2.34 · macOS v0.2.34 ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.35/FlowSwitch-v0.2.35-Windows-x64.zip"><strong>下载 Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.35/FlowSwitch-v0.2.35-macOS-Universal.dmg"><strong>下载 macOS 通用试用版</strong></a><br>
+  Windows v0.2.35 · macOS v0.2.35 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">发布说明</a> ·
   <a href="PRIVACY.md">隐私与恢复</a> ·
   <a href="README.en.md">English</a>
@@ -31,7 +31,7 @@
 
 **性能诊断**　从右下角菜单打开独立诊断页，开启记录后再发送请求。可手动导出 CSV，导出的文件由用户保管。默认关闭，默认保留最近 200 条，可设置 1 至 2000 条或手动清空。请求的耗时、体积与状态仅存于内存，关闭即清空。上游读取超时 10 分钟，独立图片接口总超时 15 分钟。
 
-**Windows v0.2.34** · 先打开 FlowSwitch，再打开 Codex。检测到可用的 ChatGPT 账号后默认自动开启本地转发。默认关闭窗口会保留托盘运行，可在通用设置中改为退出。开机启动默认关闭，仅在用户开启时写入当前用户启动项。传统切换设置仅在停用本地转发后显示。想独立使用普通对话，请完成任务并关闭 Codex，从托盘退出 FlowSwitch，再打开 Codex。专用对话仍需转发。主程序异常结束时，独立进程会尝试恢复配置。断电、两个进程同时结束或配置冲突时，请先检查配置。下方的手动停用步骤也适用于旧版。
+**Windows v0.2.35** · 先打开 FlowSwitch，再打开 Codex。检测到可用的 ChatGPT 账号后默认自动开启本地转发。默认关闭窗口会保留托盘运行，可在通用设置中改为退出。开机启动默认关闭，仅在用户开启时写入当前用户启动项。传统切换设置仅在停用本地转发后显示。想独立使用普通对话，请完成任务并关闭 Codex，从托盘退出 FlowSwitch，再打开 Codex。专用对话仍需转发。主程序异常结束时，独立进程会尝试恢复配置。断电、两个进程同时结束或配置冲突时，请先检查配置。下方的手动停用步骤也适用于旧版。
 
 ## 第一次使用
 
@@ -51,23 +51,23 @@
 **Windows**　程序尚未进行数字签名。在下载目录打开 PowerShell，运行以下命令。
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.34-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.35-Windows-x64.zip -Algorithm SHA256
 ```
 
 将输出的 Hash 与下方值逐位比对，大小写不限。若不一致，请勿运行。
 
 ```text
-2089e5102c1de4e806d3c0478b482bdef0b8b6614b894e17759cc107c2c2f0a8
+0bd1ed503a23f80da5668be519bbd207b7e03240e7605a49f3905b642bbd81d3
 ```
 
 **macOS**　在下载目录打开终端，运行以下命令并与下方值比对。若不一致，请勿打开 DMG。
 
 ```sh
-shasum -a 256 FlowSwitch-v0.2.34-macOS-Universal.dmg
+shasum -a 256 FlowSwitch-v0.2.35-macOS-Universal.dmg
 ```
 
 ```text
-59c999d6a2a6595830bd03a117cc055df8bb8bc17296f7197452de768cc03d5a
+38463fbd79094ee7d9fda4e9746108bae9b83d030c9ccb17931a7ecb82e31efd
 ```
 
 </details>
@@ -80,13 +80,13 @@ shasum -a 256 FlowSwitch-v0.2.34-macOS-Universal.dmg
 | Windows 托盘 | 右键点击托盘图标打开[额度面板](assets/tray.png)，左键打开或收起主窗口。 |
 | macOS 菜单栏 | 左键查看额度，右键设置 Dock 图标或退出。开启转发后，请在额度面板或主窗口切换目标。右键菜单中的勾表示官方登录账号。 |
 | 手动切换账号 | 启用转发后，等当前任务和工具调用完成，再点目标账号旁的「切换」。下一轮生效，无需再次重启。 |
-| 低额度时自动切换 | 在右下角打开[切换面板](assets/automatic.png)，设置 5 小时余量阈值，开启「自动切换」。 |
+| 低额度时自动切换 | 在右下角打开[切换面板](assets/automatic.png)，分别设置 5 小时和 7 天剩余额度阈值，开启「自动切换」。 |
 
-**以 10% 阈值为例**，5 小时余量正好是 10% 且周额度还有剩余时，继续使用当前账号。低于 10%，或 7 天额度耗尽时，程序会尝试切换。即使 5 小时还剩 47%，周额度耗尽也会触发检查。
+**默认阈值为 5 小时 10%、7 天 5%**，两项都可设为 1% 至 100% 的整数。任一窗口的余量低于对应阈值就尝试切换，等于阈值时不触发。例如 5 小时还剩 57%、7 天只剩 4% 时也会尝试换号。升级保留原开关和 5 小时阈值。
 
-FlowSwitch 会定期检查额度，跳过周额度已耗尽的账号，优先选择 5 小时余量最多的达标账号。如果没有合适账号，就保留原目标。
+FlowSwitch 会定期检查额度，跳过已知周余量低于阈值的账号，缺少周数据时沿用 5 小时规则，优先选择 5 小时余量最多的达标账号。如果没有合适账号，就保留原目标。已发出的请求仍可能因额度耗尽而中断。
 
-**Windows 和 macOS v0.2.34 的切换时机**　开启「自动切换」后，在「切换时机」中选择。触发额度条件并找到可用账号后，默认的「按轮次切换」会让当前轮次的工具回传和重试继续使用原账号，新轮次使用新账号。选「请求结束后切换」时，同一轮的并行请求全部结束后，后续请求就可以使用新账号。开启「切换前压缩」时，两种模式都等待所有传输结束。跨账号后，原账号的图片、文件或上下文引用可能失效。
+**Windows 和 macOS v0.2.35 的切换时机**　开启「自动切换」后，在「切换时机」中选择。触发额度条件并找到可用账号后，默认的「按轮次切换」会让当前轮次的工具回传和重试继续使用原账号，新轮次使用新账号。选「请求结束后切换」时，同一轮的并行请求全部结束后，后续请求就可以使用新账号。开启「切换前压缩」时，两种模式都等待所有传输结束。跨账号后，原账号的图片、文件或上下文引用可能失效。
 
 ## 常见问题
 

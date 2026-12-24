@@ -1,6 +1,6 @@
 # 隐私、转发与恢复
 
-[返回首页](README.md) · [English](PRIVACY.en.md)　v0.2.34 · Windows x64 和 macOS 通用试用版
+[返回首页](README.md) · [English](PRIVACY.en.md)　v0.2.35 · Windows x64 和 macOS 通用试用版
 
 **只有在同一段对话可以交给两个账号处理时，才在它们之间切换。** 例如，公司项目不能交给个人账号时，请将工作账号和个人账号分开管理。若无法确认共享权限，请保持自动切换关闭，避免跨账号继续对话。
 

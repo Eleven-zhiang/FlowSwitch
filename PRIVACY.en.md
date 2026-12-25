@@ -1,12 +1,14 @@
 # Privacy, forwarding and recovery
 
-[Back to FlowSwitch](README.en.md) · [简体中文](PRIVACY.md) · v0.2.35 · Windows x64 and macOS Universal preview
+[Back to FlowSwitch](README.en.md) · [简体中文](PRIVACY.md) · v0.2.36 · Windows x64 and macOS Universal preview
 
 **Switch only between accounts allowed to process the same conversation.** If a work project cannot be shared with a personal account, keep those accounts separate. When in doubt, leave automatic switching off and avoid switching accounts within a conversation.
 
 **Windows in-app updates** · Users of v0.2.25 and its r-series builds must download the ZIP once. Starting with v0.2.26, Settings checks GitHub for new releases at startup by default. You can turn checks off. In v0.2.32 automatic downloads default to on unless previously disabled. On full exit, a cached update checked this session is installed after signature and digest verification. It takes effect at the next launch. GitHub receives the network request, not your Codex account data.
 
 **Codex image generation and editing (Windows v0.2.32)** · Fixes the local 404 error. Prompts and reference images go to Codex using the account selected for that request and may use its quota. Check the target account before sending. Local limits apply to the whole JSON body, including encoded images. Chat and compaction allow 512 MiB, image generation and editing allow 128 MiB. Large uploads stream in parallel without fixed connection or upload counts. Transfers wait for buffer space and new connections pause when system memory is low. Partial data may reach the service before an interruption or size error. Upstream limits still apply. General file uploads, arbitrary URL forwarding and third-party image gateways are not enabled.
+
+**Login and usage diagnostics** · In Settings, enable logging before reproducing an issue. Open the log folder, export a copy, or clear local logs. Logging is off by default. Files cover today and the previous six local calendar days, with no row or daily size limit. Events include timestamps, pseudonymous account IDs, refresh results and HTTP status codes. No email addresses, credentials or conversation content are logged. Exported copies remain until you delete them.
 
 **Performance diagnostics** · Open Performance Diagnostics from the bottom-right menu and turn recording on before sending a request. You can save a CSV snapshot locally. Diagnostics are off by default. The limit defaults to 200 (adjustable from 1 to 2000). You can clear records manually. Only timing, size and status records are kept in memory. Turning diagnostics off clears them. Upstream read timeout is 10 minutes. Separate image endpoints have a 15-minute total timeout.
 

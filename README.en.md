@@ -5,13 +5,15 @@
 ![Demo showing five-hour and weekly quotas, a switch from Work to Backup, and the response status](assets/flowswitch-demo-original.gif)
 
 <p align="center">
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.35/FlowSwitch-v0.2.35-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
-  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.35/FlowSwitch-v0.2.35-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
-  Windows v0.2.35 · macOS v0.2.35 ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.36/FlowSwitch-v0.2.36-Windows-x64.zip"><strong>Download Windows x64</strong></a> ·
+  <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/download/v0.2.36/FlowSwitch-v0.2.36-macOS-Universal.dmg"><strong>Download macOS Universal (preview)</strong></a><br>
+  Windows v0.2.36 · macOS v0.2.36 ·
   <a href="https://github.com/Eleven-zhiang/FlowSwitch/releases/latest">Release notes</a> ·
   <a href="PRIVACY.en.md">Privacy &amp; recovery</a> ·
   <a href="README.md">简体中文</a>
 </p>
+
+**Login and usage diagnostics** · In Settings, enable logging before reproducing an issue. Open the log folder, export a copy, or clear local logs. Logging is off by default. Files cover today and the previous six local calendar days, with no row or daily size limit. Events include timestamps, pseudonymous account IDs, refresh results and HTTP status codes. No email addresses, credentials or conversation content are logged. Exported copies remain until you delete them.
 
 <p align="center"><small>macOS 13.3+ · Apple silicon and Intel · Ad hoc signature, no Apple notarization</small></p>
 
@@ -31,7 +33,7 @@
 
 **Performance diagnostics** · Open Performance Diagnostics from the bottom-right menu and turn recording on before sending a request. You can save a CSV snapshot locally. Diagnostics are off by default. The limit defaults to 200 (adjustable from 1 to 2000). You can clear records manually. Only timing, size and status records are kept in memory. Turning diagnostics off clears them. Upstream read timeout is 10 minutes. Separate image endpoints have a 15-minute total timeout.
 
-**Windows v0.2.35** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
+**Windows v0.2.36** · Start FlowSwitch before Codex. With an eligible ChatGPT account, local forwarding starts by default. Closing the window minimizes to the tray by default. General settings let you quit on close or opt into launching at Windows sign-in for the current user. Traditional switching settings appear only with forwarding off. To use ordinary conversations independently, finish your tasks, quit Codex, exit FlowSwitch from the tray and reopen Codex. Dedicated conversations still require FlowSwitch. A helper attempts to restore settings after a crash. If both processes stop, power fails or settings conflict, check the configuration before sending messages. The manual steps below also apply to older versions.
 
 ## Get started
 
@@ -51,7 +53,7 @@ Install the Codex desktop app and verify your download using the SHA-256 values 
 **Windows** — The executable is unsigned. In your download folder, run this PowerShell command.
 
 ```powershell
-Get-FileHash -LiteralPath .\FlowSwitch-v0.2.35-Windows-x64.zip -Algorithm SHA256
+Get-FileHash -LiteralPath .\FlowSwitch-v0.2.36-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare the hash with the value below, ignoring letter case. Do not run the program if they differ.
@@ -63,7 +65,7 @@ Compare the hash with the value below, ignoring letter case. Do not run the prog
 **macOS** — In Terminal, run this in the download folder. Compare the output with the hash below. Do not open the DMG if they differ.
 
 ```sh
-shasum -a 256 FlowSwitch-v0.2.35-macOS-Universal.dmg
+shasum -a 256 FlowSwitch-v0.2.36-macOS-Universal.dmg
 ```
 
 ```text
@@ -86,7 +88,7 @@ shasum -a 256 FlowSwitch-v0.2.35-macOS-Universal.dmg
 
 FlowSwitch checks quota periodically. It skips accounts known to be below the weekly threshold and chooses the eligible account with the most five-hour quota left. If weekly data is unavailable, only the five-hour rule applies. If no account qualifies, it keeps the current target. In-flight requests can still fail if quota runs out.
 
-**Switch timing on Windows and macOS v0.2.35** · Enable 自动切换 and choose 切换时机. When quota triggers a switch and a replacement is available, the default 按轮次切换 keeps tool results and retries on the original account for the current turn. New turns use the new account. With 请求结束后切换, subsequent requests can use the new account once all concurrent requests in the same turn finish. Pre-switch compaction waits for all transfers in either mode. Account-specific image, file and context references may stop working after a switch.
+**Switch timing on Windows and macOS v0.2.36** · Enable 自动切换 and choose 切换时机. When quota triggers a switch and a replacement is available, the default 按轮次切换 keeps tool results and retries on the original account for the current turn. New turns use the new account. With 请求结束后切换, subsequent requests can use the new account once all concurrent requests in the same turn finish. Pre-switch compaction waits for all transfers in either mode. Account-specific image, file and context references may stop working after a switch.
 
 ## FAQ
 
